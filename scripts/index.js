@@ -1,5 +1,5 @@
 const display = document.querySelector(".display")
-const numRows = document.querySelectorAll(".numBox .row")
+const numRows = document.querySelectorAll(".numBox button")
 const utRows = document.querySelectorAll(".utilityBtn")
 const opRows = document.querySelectorAll(".operatorsBtn")
 
@@ -11,9 +11,6 @@ let state = {
     lastDecimal: false,
 }
 
-
-
-
 function resetState() {
     state = {
         operand: null,
@@ -23,7 +20,6 @@ function resetState() {
         lastDecimal: false,
     }
 }
-
 function displayClear() {
     display.textContent = ""
 }
@@ -35,31 +31,20 @@ function displayDel() {
 function displayNumber(stringedNum) {
     display.textContent = stringedNum
 }
-function add(num1, num2) {
-    return Number(num1) + Number(num2)
-}
-function subtract(num1, num2) {
-    return Number(num1) - Number(num2)
-}
-function multiply(num1, num2) {
-    return Number(num1) * Number(num2)
-}
-function divide(num1, num2) {
-    return (num2 != 0) ? Number(num1) / Number(num2) : "ERROR"
-}
+
 function operate(num1, num2, operator) {
     switch (state.operator) {
         case "*":
-            return multiply(num1, num2)
+            return num1*num2
             break
         case "/":
-            return divide(num1, num2)
+            return (num2!=0)?num1/num2:"ERROR"
             break
         case "+":
-            return add(num1, num2)
+            return num1+num2
             break
         case "-":
-            return subtract(num1, num2)
+            return num1-num2
             break
 
     }
@@ -108,8 +93,6 @@ function handleOperator(operator) {
         state.lastOp = true
     }
 }
-
-
 numRows.forEach(item => {
     item.addEventListener("click", (e) => {
         state.lastOp = false
