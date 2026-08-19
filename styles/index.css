@@ -8,6 +8,10 @@
     flex-direction: column;
     width: fit-content;
     gap: 1px;
+    height: fit-content;
+    padding: 20px;
+    background-color: black;
+    border-radius: 20px;
 }
 
 .utilityBtn {
@@ -15,8 +19,8 @@
 }
 
 button {
-    width: 40px;
-    height: 20px;
+    width: 100px;
+    height: 50px;
 
 }
 
@@ -27,15 +31,29 @@ body {
     flex-direction: column;
     align-items: center;
     user-select: none;
+    padding-top: 100px;
 }
 
 .display {
-    height: 20px;
+    height: 50px;
     align-self: stretch;
     text-align: right;
-    outline: 1px solid black;
+    outline: 1px solid white;
+    color: white;
+    font-size: 24px;
+    font-weight:bold
 }
 
 .btn-0 {
     width: 100%;
+}
+
+.utilityBtn button{
+    background-color: red;
+}
+.operatorsBtn button{
+    background-color: orange;
+}
+.numBox button{
+    background-color: lightgray;
 }
