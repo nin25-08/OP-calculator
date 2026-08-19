@@ -1,39 +1,41 @@
-.calculator{
+.calculator {
     display: flex;
     gap: 1px;
 }
-.calculator-container{
+
+.calculator-container {
     display: flex;
     flex-direction: column;
-        width: fit-content;
-        gap: 1px;
-}
-.utilityBtn{
-    margin:0
+    width: fit-content;
+    gap: 1px;
 }
 
-button{
-    width:40px;
-    height:20px;
-    user-select: none;
+.utilityBtn {
+    margin: 0
+}
+
+button {
+    width: 40px;
+    height: 20px;
+
 }
 
 
 
-body{
+body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    user-select: none;
 }
 
-.display{
+.display {
     height: 20px;
     align-self: stretch;
     text-align: right;
     outline: 1px solid black;
 }
 
-.btn-0{
+.btn-0 {
     width: 100%;
 }
-
