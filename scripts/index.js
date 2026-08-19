@@ -2,6 +2,7 @@
 function generateNumListener(item) {
     item.addEventListener("click", (e) => {
         lastOp = false
+        lastDecimal = false
         const display = document.querySelector(".display")
         if (clearNext) {
             displayClear()
@@ -16,7 +17,22 @@ function generateNumListener(item) {
 function generateOperatorListener(item) {
     item.addEventListener("click", e => {
         const display = document.querySelector(".display")
+        const btnText = e.target.textContent;
+        if (display.textContent === "Error") return;
+        if (btnText === ".") {
+            if (!display.textContent.includes(".") && !clearNext) {
+                display.textContent += "."
+                lastDecimal = true
+                lastOp = false
+            }
+            return;
+        }
         if (!lastOp) {
+            if (lastDecimal) {
+                let text = display.textContent
+                display.textContent = text.slice(0, -1)
+                lastDecimal = false
+            }
             switch (e.target.textContent) {
 
                 case "×":
@@ -35,7 +51,6 @@ function generateOperatorListener(item) {
                     if (operand1 == "init") {
                         operand1 = Number(display.textContent)
                         operator = "/"
-                        displayClear()
                         clearNext = true
                     } else {
                         displayNumber(operate(operand1, Number(display.textContent), operator))
@@ -48,7 +63,6 @@ function generateOperatorListener(item) {
                     if (operand1 == "init") {
                         operand1 = Number(display.textContent)
                         operator = "+"
-                        displayClear()
                         clearNext = true
                     } else {
                         displayNumber(operate(operand1, Number(display.textContent), operator))
@@ -61,8 +75,7 @@ function generateOperatorListener(item) {
                     if (operand1 == "init") {
                         operand1 = Number(display.textContent)
                         operator = "-"
-                        displayClear()
-                        clearNext = false
+                        clearNext = true
                     } else {
                         displayNumber(operate(operand1, Number(display.textContent), operator))
                         operand1 = Number(display.textContent)
@@ -70,15 +83,11 @@ function generateOperatorListener(item) {
                         clearNext = true
                     }
                     break
-                case ".":
-                    if (!display.textContent.includes(".")) {
-                        display.textContent += "."
-                    }
-                    break
                 case "=":
                     display.textContent = operate(operand1, Number(display.textContent), operator)
+                    operand1 = "init"
+                    operator = "init"
                     clearNext = true
-                    break
             }
         } else {
             switch (e.target.textContent) {
@@ -96,7 +105,9 @@ function generateOperatorListener(item) {
                     break
             }
         }
-        lastOp = true
+        if (btnText !== "=") {
+            lastOp = true
+        }
     }
     )
 }
@@ -109,6 +120,10 @@ function generateUtilityListener(item) {
                 operand1 = "init"
                 result = "init"
                 operator = "init"
+
+                clearNext = false
+                lastOp = false
+                lastDecimal = false
                 break
             case "DEL":
                 displayDel();
@@ -140,11 +155,10 @@ function multiply(num1, num2) {
     return Number(num1) * Number(num2)
 }
 function divide(num1, num2) {
-    return Number(num1) / Number(num2)
+    return (num2 != 0) ? Number(num1) / Number(num2) : "ERROR"
 }
 function operate(num1, num2, operator) {
     const display = document.querySelector(".display")
-    console.log(num1,num2,operator)
     switch (operator) {
         case "*":
             return multiply(num1, num2)
@@ -166,6 +180,7 @@ let operand1 = "init"
 let operator = "init"
 let clearNext = false
 let lastOp = false
+let lastDecimal = false
 /*generates listeners for numeric rows*/
 const numRows = document.querySelectorAll(".numBox .row")
 numRows.forEach(generateNumListener)
