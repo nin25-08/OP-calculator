@@ -18,7 +18,7 @@ function generateOperatorListener(item) {
     item.addEventListener("click", e => {
         const display = document.querySelector(".display")
         const btnText = e.target.textContent;
-        if (display.textContent === "Error") return;
+        if (display.textContent === "ERROR") return;
         if (btnText === ".") {
             if (!display.textContent.includes(".") && !clearNext) {
                 display.textContent += "."
